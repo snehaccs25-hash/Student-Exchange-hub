@@ -11,8 +11,12 @@ registerForm.addEventListener("submit", async event => {
   const emailInput = document.getElementById("studentEmail");
   if (!emailInput.checkValidity()) { UI.setError(emailInput, "Please enter a valid email address."); emailInput.focus(); return; }
   const name = document.getElementById("studentName").value.trim();
-  const email = emailInput.value.trim().toLowerCase();
-  const password = passwordInput.value;
+  const email = document.getElementById("studentEmail").value.trim().toLowerCase();
+  if (!/^[^\s@]+@bmsce\.ac\.in$/.test(email)) {
+    UI.setError(emailInput, "Only @bmsce.ac.in college email addresses are allowed.");
+    emailInput.focus();
+    return;
+  }  const password = passwordInput.value;
   if (!passwordPattern.test(password)) { UI.setError(passwordInput, "Password must contain at least 8 characters, uppercase, lowercase, a number and a special character (!@#$%^&*)."); passwordInput.focus(); return; }
   UI.setLoading(registerBtn, true);
   try {

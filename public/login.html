@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,13 +16,14 @@
 
     <aside class="auth-aside">
         <img class="auth-photo" data-photo="authStudents" data-w="1400" alt="" loading="eager">
+
         <a class="brand" href="login.html" aria-label="StudentHub home">
             <span class="brand-mark"><i data-icon="graduation-cap"></i></span>
             <span>Student<b>Hub</b></span>
         </a>
 
         <div class="auth-aside-body">
-                        <h2>Learn together.<br>Share more.</h2>
+            <h2>Learn together.<br>Share more.</h2>
             <p>StudentHub connects students who have unused academic items with those who need them — and brings notes and question papers into one shared library.</p>
         </div>
 
@@ -34,6 +36,7 @@
 
     <main class="auth-main">
         <div class="auth-card">
+
             <a class="brand auth-mobile-brand" href="login.html">
                 <span class="brand-mark"><i data-icon="graduation-cap"></i></span>
                 <span>Student<b>Hub</b></span>
@@ -43,40 +46,80 @@
             <p class="auth-lead">Log in to continue to your StudentHub dashboard.</p>
 
             <form id="loginForm" class="auth-form" novalidate>
+
                 <div id="loginAlert" class="auth-alert" role="alert">
-                    <i data-icon="alert-circle"></i><span class="msg"></span>
+                    <i data-icon="alert-circle"></i>
+                    <span class="msg"></span>
                 </div>
 
                 <div class="field">
-                    <label for="loginEmail">Email address</label>
+                    <label for="loginEmail">BMSCE Email address</label>
+
                     <div class="input-wrap">
                         <i data-icon="mail"></i>
-                        <input class="input" type="email" id="loginEmail" placeholder="you@college.edu"
-                               autocomplete="email" required aria-describedby="loginEmail-error">
+                        <input
+                            class="input"
+                            type="email"
+                            id="loginEmail"
+                            placeholder="yourname@bmsce.ac.in"
+                            autocomplete="email"
+                            required
+                            aria-describedby="loginEmail-error">
                     </div>
-                    <p class="field-error" id="loginEmail-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+
+                    <p class="field-error" id="loginEmail-error">
+                        <i data-icon="alert-circle" data-size="sm"></i>
+                        <span class="msg"></span>
+                    </p>
                 </div>
 
                 <div class="field">
                     <label for="loginPassword">Password</label>
+
                     <div class="input-wrap">
                         <i data-icon="lock"></i>
-                        <input class="input has-toggle" type="password" id="loginPassword" placeholder="Enter your password"
-                               autocomplete="current-password" required aria-describedby="loginPassword-error">
-                        <button type="button" class="pw-toggle" data-toggle-password="loginPassword" aria-label="Show password" aria-pressed="false"><i data-icon="eye"></i></button>
+                        <input
+                            class="input has-toggle"
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                            aria-describedby="loginPassword-error">
+
+                        <button
+                            type="button"
+                            class="pw-toggle"
+                            data-toggle-password="loginPassword"
+                            aria-label="Show password"
+                            aria-pressed="false">
+                            <i data-icon="eye"></i>
+                        </button>
                     </div>
-                    <p class="field-error" id="loginPassword-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+
+                    <p class="field-error" id="loginPassword-error">
+                        <i data-icon="alert-circle" data-size="sm"></i>
+                        <span class="msg"></span>
+                    </p>
                 </div>
 
-                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Log in</button>
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                    Log in
+                </button>
+
             </form>
 
-            <p class="auth-switch">New to StudentHub? <a href="index.html">Create an account</a></p>
+            <p class="auth-switch">
+                New to StudentHub?
+                <a href="index.html">Create an account</a>
+            </p>
+
         </div>
     </main>
 </div>
 
 <script src="ui.js"></script>
 <script src="login.js"></script>
+
 </body>
 </html>
