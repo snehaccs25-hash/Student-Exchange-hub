@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create your account · StudentHub</title>
+    <meta name="description" content="StudentHub is a student community for sharing academic items and study materials.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="auth">
+
+    <aside class="auth-aside">
+        <img class="auth-photo" data-photo="authCampus" data-w="1400" alt="" loading="eager">
+        <a class="brand" href="login.html" aria-label="StudentHub home">
+            <span class="brand-mark"><i data-icon="graduation-cap"></i></span>
+            <span>Student<b>Hub</b></span>
+        </a>
+
+        <div class="auth-aside-body">
+                        <h2>Join your<br>student community.</h2>
+            <p>Create your free StudentHub account to share items, upload study materials and request what you need from other students.</p>
+        </div>
+
+        <ul class="auth-points">
+            <li><i data-icon="gift"></i>Give away or exchange what you no longer need</li>
+            <li><i data-icon="library"></i>Find notes and question papers by subject</li>
+            <li><i data-icon="users"></i>Built by students, for students</li>
+        </ul>
+    </aside>
+
+    <main class="auth-main">
+        <div class="auth-card">
+            <a class="brand auth-mobile-brand" href="login.html">
+                <span class="brand-mark"><i data-icon="graduation-cap"></i></span>
+                <span>Student<b>Hub</b></span>
+            </a>
+
+            <h1>Create your account</h1>
+            <p class="auth-lead">It only takes a minute to get started.</p>
+
+            <form id="registerForm" class="auth-form" novalidate>
+                <div class="field">
+                    <label for="studentName">Full name</label>
+                    <div class="input-wrap">
+                        <i data-icon="user"></i>
+                        <input class="input" type="text" id="studentName" placeholder="Your full name"
+                               autocomplete="name" required aria-describedby="studentName-error">
+                    </div>
+                    <p class="field-error" id="studentName-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                </div>
+
+                <div class="field">
+                    <label for="studentEmail">Email address</label>
+                    <div class="input-wrap">
+                        <i data-icon="mail"></i>
+                        <input class="input" type="email" id="studentEmail" placeholder="you@college.edu"
+                               autocomplete="email" required aria-describedby="studentEmail-error">
+                    </div>
+                    <p class="field-error" id="studentEmail-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                </div>
+
+                <div class="field">
+                    <label for="studentPassword">Password</label>
+                    <div class="input-wrap">
+                        <i data-icon="lock"></i>
+                        <input class="input has-toggle" type="password" id="studentPassword" placeholder="Create a strong password"
+                               autocomplete="new-password" required aria-describedby="pwRules studentPassword-error">
+                        <button type="button" class="pw-toggle" data-toggle-password="studentPassword" aria-label="Show password" aria-pressed="false"><i data-icon="eye"></i></button>
+                    </div>
+                    <p class="field-error" id="studentPassword-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                </div>
+
+                <ul class="pw-rules" id="pwRules" aria-label="Password requirements">
+                    <li class="pw-rules-title">Password must contain</li>
+                    <li class="pw-rule" data-rule="length"><span class="tick"><i data-icon="check"></i></span>8+ characters</li>
+                    <li class="pw-rule" data-rule="upper"><span class="tick"><i data-icon="check"></i></span>An uppercase letter</li>
+                    <li class="pw-rule" data-rule="lower"><span class="tick"><i data-icon="check"></i></span>A lowercase letter</li>
+                    <li class="pw-rule" data-rule="number"><span class="tick"><i data-icon="check"></i></span>A number</li>
+                    <li class="pw-rule" data-rule="special"><span class="tick"><i data-icon="check"></i></span>A special character (!@#$%^&amp;*)</li>
+                </ul>
+
+                <button type="submit" class="btn btn-primary btn-block" id="registerBtn">Create account</button>
+            </form>
+
+            <p class="auth-switch">Already registered? <a href="login.html">Log in</a></p>
+        </div>
+    </main>
+</div>
+
+<script src="ui.js"></script>
+<script src="register.js"></script>
+</body>
+</html>

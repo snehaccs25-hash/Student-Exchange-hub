@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard · StudentHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        /* Session guard — runs before anything is painted. */
+        if (!sessionStorage.getItem("studentHubToken") || !sessionStorage.getItem("studentName") || !sessionStorage.getItem("studentEmail")) {
+            window.location.replace("login.html");
+        }
+    </script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home">
+            <span class="brand-mark"><i data-icon="graduation-cap"></i></span>
+            <span>Student<b>Hub</b></span>
+        </a>
+
+        <div class="sidebar-scroll">
+            <nav class="nav-group" aria-label="Primary">
+                <p class="nav-label">Menu</p>
+                <a class="nav-link active" href="#home" data-page="home" aria-current="page"><i data-icon="layout-dashboard"></i><span>Dashboard</span></a>
+                <a class="nav-link" href="#browse" data-page="browse"><i data-icon="compass"></i><span>Explore Items</span></a>
+                <a class="nav-link" href="#library" data-page="library"><i data-icon="library"></i><span>Study Library</span></a>
+                <p class="nav-label">Contribute</p>
+                <a class="nav-link" href="#upload" data-page="upload"><i data-icon="gift"></i><span>Share an Item</span></a>
+                <a class="nav-link" href="#share" data-page="share"><i data-icon="cloud-upload"></i><span>Upload Study Material</span></a>
+                <p class="nav-label">Your activity</p>
+                <a class="nav-link" href="#listings" data-page="listings"><i data-icon="package"></i><span>My Listings</span></a>
+                <a class="nav-link" href="#requests" data-page="requests"><i data-icon="send"></i><span>My Requests</span></a>
+            </nav>
+        </div>
+
+        <div class="sidebar-foot">
+            <div class="profile-card">
+                <div class="avatar" id="sidebarAvatar" aria-hidden="true">S</div>
+                <div class="profile-info">
+                    <span class="profile-name" id="sidebarName"></span>
+                    <span class="profile-email" id="sidebarEmail"></span>
+                </div>
+            </div>
+            <button type="button" class="btn btn-ghost logout-btn" id="logoutBtn"><i data-icon="log-out"></i>Log out</button>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p class="topbar-sub" id="pageSubtitle">Your academic sharing community</p>
+                </div>
+            </div>
+            <div class="topbar-user">
+                <span class="name" id="topbarName"></span>
+                <div class="avatar" id="profileInitial" aria-hidden="true">S</div>
+            </div>
+        </header>
+
+        <main class="content" id="content" tabindex="-1">
+
+            <!-- DASHBOARD -->
+            <section id="home" class="page active" aria-label="Dashboard">
+                <div class="welcome">
+                    <div class="welcome-text">
+                      <div>
+                        <p class="eyebrow">Student community</p>
+                        <h2>Welcome back, <span id="welcomeName"></span>!</h2>
+                        <p>Great learning happens together. Share what you no longer need, find what helps you learn, and lift up the students around you.</p>
+                      </div>
+                    <div class="welcome-actions">
+                        <a class="btn btn-primary" href="#browse"><i data-icon="compass"></i>Explore items</a>
+                        <a class="btn btn-secondary" href="#library"><i data-icon="library"></i>Study library</a>
+                    </div>
+                    </div>
+                    <div class="welcome-photo"><img data-photo="hero" data-w="800" alt="" loading="lazy"></div>
+                </div>
+
+                <div class="stats">
+                    <a class="stat-card" href="#browse">
+                        <span class="stat-icon"><i data-icon="compass"></i></span>
+                        <span class="stat-body"><span class="stat-value" id="totalItems">0</span><span class="stat-label">Available Items</span></span>
+                    </a>
+                    <a class="stat-card violet" href="#library">
+                        <span class="stat-icon"><i data-icon="book"></i></span>
+                        <span class="stat-body"><span class="stat-value" id="totalResources">0</span><span class="stat-label">Study Resources</span></span>
+                    </a>
+                    <a class="stat-card green" href="#listings">
+                        <span class="stat-icon"><i data-icon="package"></i></span>
+                        <span class="stat-body"><span class="stat-value" id="totalListings">0</span><span class="stat-label">My Listings</span></span>
+                    </a>
+                    <a class="stat-card amber" href="#requests">
+                        <span class="stat-icon"><i data-icon="send"></i></span>
+                        <span class="stat-body"><span class="stat-value" id="totalRequests">0</span><span class="stat-label">My Requests</span></span>
+                    </a>
+                </div>
+
+                <div class="dash-grid">
+                    <div class="stack">
+                        <section class="panel" aria-labelledby="recentItemsTitle">
+                            <div class="panel-head">
+                                <h3 id="recentItemsTitle">Recently shared items</h3>
+                                <a class="link-more" href="#browse">View all<i data-icon="arrow-right" data-size="sm"></i></a>
+                            </div>
+                            <div class="list" id="recentItems"></div>
+                        </section>
+
+                        <section class="panel" aria-labelledby="recentResTitle">
+                            <div class="panel-head">
+                                <h3 id="recentResTitle">Recently uploaded study materials</h3>
+                                <a class="link-more" href="#library">View all<i data-icon="arrow-right" data-size="sm"></i></a>
+                            </div>
+                            <div class="list" id="recentResources"></div>
+                        </section>
+                    </div>
+
+                    <div class="stack">
+                        <section class="panel" aria-labelledby="quickTitle">
+                            <div class="panel-head"><h3 id="quickTitle">Quick actions</h3></div>
+                            <div class="quick-grid">
+                                <a class="quick-action" href="#browse"><span class="list-icon"><i data-icon="compass"></i></span><span><strong>Explore items</strong><small>Find what you need</small></span></a>
+                                <a class="quick-action" href="#upload"><span class="list-icon violet"><i data-icon="gift"></i></span><span><strong>Share an item</strong><small>List something unused</small></span></a>
+                                <a class="quick-action" href="#library"><span class="list-icon"><i data-icon="library"></i></span><span><strong>Study library</strong><small>Notes &amp; papers</small></span></a>
+                                <a class="quick-action" href="#share"><span class="list-icon violet"><i data-icon="cloud-upload"></i></span><span><strong>Upload material</strong><small>Help your peers</small></span></a>
+                            </div>
+                        </section>
+
+                        <section class="panel" aria-labelledby="activityTitle">
+                            <div class="panel-head"><h3 id="activityTitle">Your activity</h3></div>
+                            <ol class="timeline" id="activityFeed"></ol>
+                        </section>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPLORE ITEMS -->
+            <section id="browse" class="page" aria-label="Explore items">
+                <div class="toolbar">
+                    <div class="search">
+                        <i data-icon="search"></i>
+                        <input class="input" type="search" id="itemSearch" placeholder="Search items by name or description…" aria-label="Search items" autocomplete="off">
+                    </div>
+                    <div class="chips" id="itemFilter" role="group" aria-label="Filter by category">
+                        <button type="button" class="chip" data-value="All" aria-pressed="true">All</button>
+                        <button type="button" class="chip" data-value="Calculator" aria-pressed="false">Calculator</button><button type="button" class="chip" data-value="Stationery" aria-pressed="false">Stationery</button><button type="button" class="chip" data-value="Drawing Kit" aria-pressed="false">Drawing Kit</button><button type="button" class="chip" data-value="Books" aria-pressed="false">Books</button><button type="button" class="chip" data-value="Study Table" aria-pressed="false">Study Table</button><button type="button" class="chip" data-value="Other" aria-pressed="false">Other</button>
+                    </div>
+                </div>
+                <p class="result-count" id="itemCount" aria-live="polite"></p>
+                <div id="itemsContainer" class="cards"></div>
+            </section>
+
+            <!-- STUDY LIBRARY -->
+            <section id="library" class="page" aria-label="Study library">
+                <div class="toolbar">
+                    <div class="search">
+                        <i data-icon="search"></i>
+                        <input class="input" type="search" id="resourceSearch" placeholder="Search by subject or resource title…" aria-label="Search study materials" autocomplete="off">
+                    </div>
+                    <div class="chips" id="resourceFilter" role="group" aria-label="Filter by resource type">
+                        <button type="button" class="chip" data-value="All" aria-pressed="true">All</button>
+                        <button type="button" class="chip" data-value="Notes" aria-pressed="false">Notes</button>
+                        <button type="button" class="chip" data-value="Question Paper" aria-pressed="false">Question Papers</button>
+                        <button type="button" class="chip" data-value="Reference" aria-pressed="false">References</button>
+                    </div>
+                </div>
+                <p class="result-count" id="resourceCount" aria-live="polite"></p>
+                <div id="resourcesContainer" class="cards"></div>
+            </section>
+
+            <!-- SHARE AN ITEM -->
+            <section id="upload" class="page" aria-label="Share an item">
+                <div class="form-layout">
+                    <div class="panel">
+                        <h3>Item details</h3>
+                        <p class="panel-sub">List an academic item that you no longer need.</p>
+                        <form id="itemForm" novalidate>
+                            <div class="form-grid">
+                        <div class="field span-2">
+                            <label for="itemName">Item name</label>
+                            <input class="input" type="text" id="itemName" placeholder="e.g. Casio fx-991EX scientific calculator" required >
+                            
+                            <p class="field-error" id="itemName-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field ">
+                            <label for="itemCategory">Category</label>
+                            <select class="select" id="itemCategory" required><option value="">Select a category</option><option>Calculator</option><option>Stationery</option><option>Drawing Kit</option><option>Books</option><option>Study Table</option><option>Other</option></select>
+                            
+                            <p class="field-error" id="itemCategory-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field ">
+                            <label for="itemCondition">Condition</label>
+                            <select class="select" id="itemCondition" required><option value="">Select condition</option><option>New</option><option>Good</option><option>Used</option></select>
+                            
+                            <p class="field-error" id="itemCondition-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field ">
+                            <label for="itemType">Item type</label>
+                            <select class="select" id="itemType" required><option value="">Select how you want to share</option><option>Free Donation</option><option>Exchange</option><option>For Sale</option></select>
+                            <p class="field-hint" id="itemType-hint">Donate it, swap it, or sell it to another student.</p>
+                            <p class="field-error" id="itemType-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field span-2">
+                            <label for="itemDescription">Description</label>
+                            <textarea class="textarea" id="itemDescription" rows="4" placeholder="Describe the item — brand, age, what's included, any wear or damage." required></textarea>
+                            <p class="field-hint" id="itemDescription-hint">A clear description helps other students decide quickly.</p>
+                            <p class="field-error" id="itemDescription-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                            </div>
+                            <div class="form-actions" style="margin-top:24px">
+                                <button type="submit" class="btn btn-primary" id="itemSubmit"><i data-icon="gift"></i>Share item</button>
+                                <a class="btn btn-ghost" href="#listings">View my listings</a>
+                            </div>
+                        </form>
+                    </div>
+                    <aside class="panel tips">
+                        <h3>Tips for a great listing</h3>
+                        <ul>
+                            <li><i data-icon="check-circle"></i><span><strong>Be specific</strong>Include the brand, model or edition.</span></li>
+                            <li><i data-icon="check-circle"></i><span><strong>Be honest about condition</strong>Mention any wear so the right student finds it.</span></li>
+                            <li><i data-icon="check-circle"></i><span><strong>Pick the right type</strong>Free donation, exchange or for sale — whatever suits you.</span></li>
+                        </ul>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- UPLOAD STUDY MATERIAL -->
+            <section id="share" class="page" aria-label="Upload study material">
+                <div class="form-layout">
+                    <div class="panel">
+                        <h3>Material details</h3>
+                        <p class="panel-sub">Share notes, question papers or references with the community.</p>
+                        <form id="resourceForm" novalidate>
+                            <div class="form-grid">
+                        <div class="field span-2">
+                            <label for="resourceName">Resource name</label>
+                            <input class="input" type="text" id="resourceName" placeholder="e.g. Unit 3 — Trees and Graphs (handwritten notes)" required >
+                            
+                            <p class="field-error" id="resourceName-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field ">
+                            <label for="resourceSubject">Subject</label>
+                            <input class="input" type="text" id="resourceSubject" placeholder="e.g. Data Structures" required >
+                            
+                            <p class="field-error" id="resourceSubject-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field ">
+                            <label for="resourceType">Resource type</label>
+                            <select class="select" id="resourceType" required><option value="">Select resource type</option><option>Notes</option><option>Question Paper</option><option>Reference</option></select>
+                            
+                            <p class="field-error" id="resourceType-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field ">
+                            <label for="resourceSemester">Semester</label>
+                            <select class="select" id="resourceSemester" required><option value="">Select semester</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option></select>
+                            
+                            <p class="field-error" id="resourceSemester-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                        <div class="field span-2">
+                            <label for="resourceLink">Resource link</label>
+                            <input class="input" type="url" id="resourceLink" placeholder="https://drive.google.com/…" required >
+                            <p class="field-hint" id="resourceLink-hint">Paste a Google Drive, OneDrive or any public link. Make sure anyone with the link can view it.</p>
+                            <p class="field-error" id="resourceLink-error"><i data-icon="alert-circle" data-size="sm"></i><span class="msg"></span></p>
+                        </div>
+                            </div>
+                            <div class="form-actions" style="margin-top:24px">
+                                <button type="submit" class="btn btn-primary" id="resourceSubmit"><i data-icon="cloud-upload"></i>Share resource</button>
+                                <a class="btn btn-ghost" href="#library">Open library</a>
+                            </div>
+                        </form>
+                    </div>
+                    <aside class="panel tips">
+                        <h3>Before you upload</h3>
+                        <ul>
+                            <li><i data-icon="check-circle"></i><span><strong>Use a clear title</strong>Mention the unit, topic or exam year.</span></li>
+                            <li><i data-icon="check-circle"></i><span><strong>Check link access</strong>Set sharing to “Anyone with the link can view”.</span></li>
+                            <li><i data-icon="check-circle"></i><span><strong>Share your own work</strong>Upload material you have the right to share.</span></li>
+                        </ul>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- MY LISTINGS -->
+            <section id="listings" class="page" aria-label="My listings">
+                <div id="myListings" class="cards"></div>
+            </section>
+
+            <!-- MY REQUESTS -->
+            <section id="requests" class="page" aria-label="My requests">
+                <div id="myRequests" class="cards"></div>
+            </section>
+
+        </main>
+
+        <footer class="footer">StudentHub &nbsp;·&nbsp; Share &nbsp;•&nbsp; Exchange &nbsp;•&nbsp; Learn</footer>
+    </div>
+</div>
+
+<script src="ui.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
