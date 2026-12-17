@@ -529,6 +529,171 @@
         window.location.replace("login.html");
     }
     $("logoutBtn").addEventListener("click", logout);
+    
+/* ---------- StudentHub AI Chatbot - Streaming ---------- */
+
+     const aiPanel = $("aiPanel");
+    const aiLauncher = $("aiLauncher");
+    const aiClose = $("aiClose");
+    const aiForm = $("aiForm");
+    const aiInput = $("aiInput");
+    const aiMessages = $("aiMessages");
+    const aiSend = $("aiSend");
+
+    function addAIMessage(message, sender) {
+        const bubble = document.createElement("div");
+
+        bubble.className =
+            "ai-message " + (sender === "user" ? "ai-user" : "ai-bot");
+
+        bubble.textContent = message;
+
+        aiMessages.appendChild(bubble);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+
+        return bubble;
+    }
+
+    function openAIChat() {
+        aiPanel.hidden = false;
+        aiLauncher.setAttribute("aria-expanded", "true");
+        aiInput.focus();
+    }
+
+    function closeAIChat() {
+        aiPanel.hidden = true;
+        aiLauncher.setAttribute("aria-expanded", "false");
+    }
+
+    aiLauncher.addEventListener("click", function () {
+        if (aiPanel.hidden) {
+            openAIChat();
+        } else {
+            closeAIChat();
+        }
+    });
+
+    aiClose.addEventListener("click", closeAIChat);
+
+    aiForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const question = aiInput.value.trim();
+
+        if (!question) return;
+
+        if (question.length > 1500) {
+            UI.toast(
+                "Please keep your question under 1500 characters.",
+                "warning"
+            );
+            return;
+        }
+
+        addAIMessage(question, "user");
+
+        aiInput.value = "";
+        aiInput.style.height = "auto";
+        aiSend.disabled = true;
+
+        const typing = addAIMessage(
+            "StudentHub AI is thinking...",
+            "bot"
+        );
+
+        typing.classList.add("ai-typing");
+
+        try {
+            const response = await fetch("/api/ai/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({
+                    question: question
+                })
+            });
+
+            if (!response.ok) {
+                const data = await response.json().catch(() => ({}));
+
+                if (response.status === 401) {
+                    sessionStorage.clear();
+                    window.location.replace("login.html");
+                    return;
+                }
+
+                throw new Error(
+                    data.message || "AI request failed."
+                );
+            }
+
+            if (!response.body) {
+                throw new Error("Streaming is not supported by this response.");
+            }
+
+            typing.remove();
+
+            const answerBubble = addAIMessage("", "bot");
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+
+            let receivedText = "";
+
+            while (true) {
+                const result = await reader.read();
+
+                if (result.done) break;
+
+                receivedText += decoder.decode(
+                    result.value,
+                    { stream: true }
+                );
+
+                answerBubble.textContent = receivedText;
+
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+            }
+
+            receivedText += decoder.decode();
+
+            answerBubble.textContent = receivedText ||
+                "I couldn't generate an answer. Please try again.";
+
+        } catch (error) {
+            typing.remove();
+
+            addAIMessage(
+                error.message || "Something went wrong. Please try again.",
+                "bot"
+            );
+
+        } finally {
+            aiSend.disabled = false;
+            aiInput.focus();
+        }
+    });
+
+    // Enter sends; Shift + Enter creates a new line.
+    aiInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+
+            if (aiInput.value.trim() && !aiSend.disabled) {
+                aiForm.requestSubmit();
+            }
+        }
+    });
+
+    // Automatically expand input.
+    aiInput.addEventListener("input", function () {
+        aiInput.style.height = "auto";
+
+        aiInput.style.height =
+            Math.min(aiInput.scrollHeight, 100) + "px";
+    });
 
     /* ---------- Init ---------- */
     UI.hydrateIcons();

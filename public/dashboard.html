@@ -306,6 +306,48 @@
         <footer class="footer">StudentHub &nbsp;·&nbsp; Share &nbsp;•&nbsp; Exchange &nbsp;•&nbsp; Learn</footer>
     </div>
 </div>
+<!-- STUDENTHUB AI CHATBOT -->
+<div class="ai-widget" id="aiWidget">
+    <section class="ai-panel" id="aiPanel" aria-label="StudentHub AI chat" hidden>
+        <div class="ai-header">
+            <div class="ai-heading">
+                <div class="ai-avatar">✦</div>
+                <div>
+                    <strong>StudentHub AI</strong>
+                    <small>Your academic study assistant</small>
+                </div>
+            </div>
+            <button type="button" class="ai-close" id="aiClose" aria-label="Close chat">×</button>
+        </div>
+
+        <div class="ai-messages" id="aiMessages" aria-live="polite">
+            <div class="ai-message ai-bot">
+                Hi! I'm StudentHub AI. ✨
+                <br><br>
+                Ask me about programming, mathematics, engineering or your studies. How can I help?
+            </div>
+        </div>
+
+        <form class="ai-form" id="aiForm">
+            <textarea
+                id="aiInput"
+                placeholder="Ask your study question..."
+                maxlength="1500"
+                rows="1"
+                aria-label="Your message"
+                required
+            ></textarea>
+            <button type="submit" id="aiSend" aria-label="Send message">➤</button>
+        </form>
+        <p class="ai-note">AI can make mistakes. Verify important academic information.</p>
+    </section>
+
+    <button type="button" class="ai-launcher" id="aiLauncher"
+            aria-label="Open StudentHub AI" aria-expanded="false">
+        <span>✦</span>
+        <span>Ask AI</span>
+    </button>
+</div>
 
 <script src="ui.js"></script>
 <script src="dashboard.js"></script>
